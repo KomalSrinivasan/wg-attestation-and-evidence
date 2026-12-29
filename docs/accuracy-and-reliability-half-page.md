@@ -22,6 +22,8 @@ The proposal says a check's result "counts as a record of its own, no stronger t
 
 The result itself has three values, not two: accept, reject, or no verdict. A grader that could not decide has not passed anything.
 
+A report built from evaluation records should be matched one to one against the evaluator's original records: run, criterion, evidence digest (including its time window) and verdict together, with missing or extra entries flagged. Counts alone can survive a swapped pairing.
+
 ## Against the assurance table
 
 | What the table asks an outsider to confirm | What the evaluation record needs for that |
@@ -38,10 +40,11 @@ The result itself has three values, not two: accept, reject, or no verdict. A gr
 
 - An LLM grader of the same model family as the agent, reading only the agent's transcript, establishes that the grader accepted the transcript. It does not establish that the refund happened once.
 - A declared independence grade is a claim. A reader should recompute the substrate point from the declared model family and prompt digest, and treat a grade they cannot check as unknown.
-- One error rate can hide a fault type the grader misses. A grader measured on ordinary outputs says little about how it handles a duplicate refund reported as success.
+- One error rate can hide a fault type the grader misses. A grader measured on ordinary outputs says little about how it handles a duplicate refund reported as success. One way to measure it: plant known-wrong outcomes in otherwise passing runs and grade them again.
+- Grading errors and reporting errors are different. A grader can judge every export correctly and the report can still attach a verdict to the wrong one.
 
 ## Open for the A&R contact
 
-- Should error rates be stated per fault type rather than as one number?
+- Per fault type looks right for error rates. Should grading and reporting error rates be stated separately?
 - What minimum sample size makes a stated error rate worth reading?
 - Does this page belong next to D6 (Evaluation and Conformance Guidance) once that has an owner?

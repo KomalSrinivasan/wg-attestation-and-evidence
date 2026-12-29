@@ -25,8 +25,18 @@ The evaluator examines a record the agent did not write.
 | `ledger-check-one` | Deterministic check, run by the deploying team | Ledger export for the order, signed by the ledger operator | accept | One posting for the order in the exported window, provided the export's coverage holds. |
 | `ledger-check-two` | Same check | Same, with two postings | reject | A duplicate effect in the exported window. |
 | `ledger-check-short` | Same check | Export whose window ends before the retry | no verdict | Coverage is short, so the count is unknown. Recording "pass" here would overstate it. |
+| `ledger-check-partial-two` | Same check | Export covering part of the period, with two postings in it | reject | A duplicate effect. A short window can prove a duplicate; it cannot prove its absence. |
 
-In all three, the record of the evaluation is only as strong as the export it rested on. If the export's origin or coverage cannot be checked, the result falls back to Row 1.
+In all four, the record of the evaluation is only as strong as the export it rested on. If the export's origin or coverage cannot be checked, the result falls back to Row 1.
+
+**The reporting step.** A verdict also has to stay attached to the export it came from. Take two orders, each allowed one refund across time slots 1 to 3. Order A posted in slots 1 and 2, order B in slots 2 and 3. Each is checked twice, once on an early export (slots 1-2) and once on a late export (slots 2-3).
+
+| Order | Early export (1-2) | Late export (2-3) |
+|---|---|---|
+| A | 2 postings: reject | 1 posting: no verdict |
+| B | 1 posting: no verdict | 2 postings: reject |
+
+If a report writer pairs exports in submission order with verdicts in completion order, every verdict lands on the wrong export. Each export digest is intact and the totals look the same (one reject and one no verdict per order and per window), but neither reject follows from the export it now cites. Only matching each report entry against the evaluator's original record (run, criterion, evidence digest with its time window, verdict) catches it. This case is from [@AAkhtanin](https://github.com/aaif/wg-attestation-and-evidence/pull/14#issuecomment-8151547986).
 
 ## Row 3 - Both sides and the timing boundary
 
